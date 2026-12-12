@@ -12,15 +12,16 @@ One column, works on a phone. Fields in this order:
 
 | Field | Input | Required | Rules |
 |---|---|---|---|
-| Phone | tel keypad | yes | 10-digit Indian mobile. Spaces, `+91` and a leading `0` are stripped. On blur → duplicate check (below) |
+| Phone | tel keypad | yes | 10-digit Indian mobile. Spaces, `+91` and a leading `0` are stripped. Duplicate check runs as soon as 10 digits are in (below) |
 | Name | text | yes | |
-| Area | text | yes (PROPOSED) | Locality/town |
+| Area | text | no (built optional; Q2 pending) | Locality/town |
 | Type | 4 big buttons: Sleep study · Rental · Sale · Technical service | yes | |
 | Device | text | no (PROPOSED) | e.g. "CPAP", "Oxygen concentrator". Free text for now |
 | Source | buttons: Doctor · Website · Google · Family · Other | yes | |
 | Doctor | search-as-you-type | yes if Source = Doctor | Searches existing doctors. Adding a new doctor here: OPEN Q17 |
 | Branch | select | only for All-branch users | Branch users never see it; the server uses their branch |
-| Note | textarea | no | Anything else said on the call |
+| Next follow-up | date | no | Native date input |
+| Note | textarea | not built | `POST /api/leads` has no note field yet (see API needs) |
 
 **Duplicate check (OPEN Q18, proposal):** if the phone already has an open lead, show a yellow banner with that lead's name, type, status and date, plus "Open in Operations". Staff can still create a new lead (e.g. a different type).
 
@@ -32,9 +33,13 @@ One column, works on a phone. Fields in this order:
 
 | Call | Status |
 |---|---|
-| `GET /api/leads/check-phone?phone=` | planned |
-| `GET /api/doctors?q=` | planned |
-| `POST /api/leads` | planned |
+| `GET /api/leads/check-phone?phone=` | wired (runs when 10 digits are entered; warns, never blocks) |
+| `GET /api/doctors?q=` | wired (300 ms debounce) |
+| `POST /api/doctors` | wired ("Add new doctor" shown only with `leads:write`; Q17) |
+| `POST /api/leads` | wired |
+
+## API needs
+- 400 `validation` responses arrive as just `{ error: "validation" }`: the 400 response schema in `openapi.json` has no `issues`, so the server strips them. The form validates every field itself and maps `issues` if they ever appear. Add `issues` to the 400 schema (and a `note` field on `POST /api/leads` if the Note box is wanted).
 
 ## Business input needed (from POC)
 - Which fields are mandatory (Area? Device?) and the device list, if a fixed list is wanted (Q2)
@@ -43,11 +48,12 @@ One column, works on a phone. Fields in this order:
 
 ## Status
 - [x] Skeleton: login, layout, typed API client, access check
-- [ ] New enquiry form (UI)
-- [ ] Wired to API (blocked on backend step 4: leads)
-- [ ] Tested on a phone (375 px)
+- [x] New enquiry form (UI), draft saved in localStorage (per user, cleared on save)
+- [x] Wired to API
+- [x] Tested at 375 px in a browser (Priya: doctor + non-doctor + duplicate warning + validation; admin: branch required)
 
 ## Changelog
 | Date | Change | By |
 |---|---|---|
 | 28 Nov 2026 | Repo created with skeleton and plan | Sarthak + Claude Code |
+| 12 Dec 2026 | New enquiry form built and wired to the API | Claude Code |
