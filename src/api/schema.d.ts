@@ -263,6 +263,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -339,6 +343,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -390,6 +398,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -478,6 +490,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -544,6 +560,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1002,6 +1022,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1097,6 +1121,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1173,6 +1201,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1185,6 +1217,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1197,6 +1233,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1253,6 +1293,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1314,6 +1358,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1401,6 +1449,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1413,6 +1465,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1523,6 +1579,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1581,6 +1641,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1706,6 +1770,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1774,6 +1842,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1786,6 +1858,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1906,6 +1982,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -1969,6 +2049,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2089,6 +2173,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2154,6 +2242,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2288,6 +2380,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2300,6 +2396,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2376,6 +2476,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2388,6 +2492,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2464,6 +2572,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2476,6 +2588,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2537,6 +2653,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2680,6 +2800,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2788,6 +2912,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2927,6 +3055,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2939,6 +3071,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -2951,6 +3087,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3022,6 +3162,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3162,6 +3306,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3174,6 +3322,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3391,6 +3543,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3403,6 +3559,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3415,6 +3575,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3427,6 +3591,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3509,6 +3677,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3563,6 +3735,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3575,6 +3751,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3665,6 +3845,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3677,6 +3861,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3767,6 +3955,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3779,6 +3971,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3871,6 +4067,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
@@ -3883,6 +4083,10 @@ export interface paths {
                         "application/json": {
                             error: string;
                             message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
                         };
                     };
                 };
