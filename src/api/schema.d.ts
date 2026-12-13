@@ -461,7 +461,7 @@ export interface paths {
                     "application/json": {
                         name: string;
                         /** @default [] */
-                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
+                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "returns:report" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
                     };
                 };
             };
@@ -531,7 +531,7 @@ export interface paths {
                 content: {
                     "application/json": {
                         name?: string;
-                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
+                        permissions?: ("enquiry:create" | "leads:read" | "leads:write" | "leads:assign" | "customers:read" | "customers:write" | "payments:read" | "payments:write" | "documents:read" | "documents:upload" | "tasks:read" | "tasks:write" | "refunds:read" | "refunds:request" | "refunds:approve" | "commission:read" | "commission:pay" | "returns:report" | "admin:users" | "admin:roles" | "admin:audit" | "admin:templates" | "admin:reminder_rules" | "dashboard:view")[];
                     };
                 };
             };
@@ -944,6 +944,7 @@ export interface paths {
                                 /** Format: uuid */
                                 patientId: string | null;
                                 createdAt: string;
+                                latestNote: string | null;
                             }[];
                             total: number;
                         };
@@ -1010,6 +1011,7 @@ export interface paths {
                             /** Format: uuid */
                             patientId: string | null;
                             createdAt: string;
+                            latestNote: string | null;
                         };
                     };
                 };
@@ -1086,6 +1088,7 @@ export interface paths {
                             /** Format: uuid */
                             patientId: string | null;
                             createdAt: string;
+                            latestNote: string | null;
                             details: {
                                 preciseLocation: string | null;
                                 machineDescription: string | null;
@@ -1189,6 +1192,7 @@ export interface paths {
                             /** Format: uuid */
                             patientId: string | null;
                             createdAt: string;
+                            latestNote: string | null;
                         };
                     };
                 };
@@ -1394,32 +1398,57 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
+                        name?: string;
+                        phone?: string;
+                        remarks?: string;
+                        /** Format: uuid */
+                        doctorId?: string;
                         /** @enum {string} */
                         type: "rental";
                         startDate: string;
-                        endDate: string;
+                        /**
+                         * @default 1_month
+                         * @enum {string}
+                         */
+                        tenure?: "15_days" | "1_month";
+                        endDate?: string;
                         monthlyRent: number;
                         /** @default 0 */
                         deposit?: number;
+                        machine?: string;
+                        serialNo?: string;
+                        bank?: {
+                            accountName: string;
+                            accountNumber: string;
+                            ifsc: string;
+                            bankName: string;
+                        };
+                    } | {
+                        name?: string;
+                        phone?: string;
+                        remarks?: string;
                         /** Format: uuid */
                         doctorId?: string;
-                    } | {
                         /** @enum {string} */
                         type: "sale";
                         soldOn: string;
                         machinePrice: number;
                         consumables?: string;
+                        machine?: string;
+                        serialNo?: string;
+                    } | {
+                        name?: string;
+                        phone?: string;
+                        remarks?: string;
                         /** Format: uuid */
                         doctorId?: string;
-                    } | {
                         /** @enum {string} */
                         type: "sleep_study";
                         /** Format: date-time */
                         scheduledAt?: string;
                         doneOn?: string;
                         price?: number;
-                        /** Format: uuid */
-                        doctorId?: string;
+                        equipment?: string;
                     };
                 };
             };
@@ -1441,6 +1470,22 @@ export interface paths {
                     };
                 };
                 /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
                 404: {
                     headers: {
                         [name: string]: unknown;
@@ -1458,6 +1503,22 @@ export interface paths {
                 };
                 /** @description Default Response */
                 409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
                     headers: {
                         [name: string]: unknown;
                     };
@@ -1666,7 +1727,9 @@ export interface paths {
                     pageSize?: number;
                     q?: string;
                     branch?: "udupi" | "mangalore" | "shimoga";
-                    status?: "active" | "ended";
+                    status?: "active" | "ended" | "returned";
+                    endingWithinDays?: number;
+                    paymentDue?: "true";
                 };
                 header?: never;
                 path?: never;
@@ -1700,6 +1763,18 @@ export interface paths {
                                 /** Format: uuid */
                                 doctorId: string | null;
                                 doctorName: string | null;
+                                /** @enum {string} */
+                                tenure: "15_days" | "1_month";
+                                machine: string | null;
+                                serialNo: string | null;
+                                remarks: string | null;
+                                bankOnFile: boolean;
+                                nextPaymentDue: string;
+                                /** @enum {string} */
+                                paymentStatus: "unpaid" | "paid" | "due";
+                                returnedOn: string | null;
+                                machineCondition: string | null;
+                                documents: string[];
                             }[];
                             total: number;
                         };
@@ -1758,6 +1833,18 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            /** @enum {string} */
+                            tenure: "15_days" | "1_month";
+                            machine: string | null;
+                            serialNo: string | null;
+                            remarks: string | null;
+                            bankOnFile: boolean;
+                            nextPaymentDue: string;
+                            /** @enum {string} */
+                            paymentStatus: "unpaid" | "paid" | "due";
+                            returnedOn: string | null;
+                            machineCondition: string | null;
+                            documents: string[];
                         };
                     };
                 };
@@ -1801,6 +1888,11 @@ export interface paths {
                         status?: "active" | "ended";
                         monthlyRent?: number;
                         deposit?: number;
+                        /** @enum {string} */
+                        tenure?: "15_days" | "1_month";
+                        machine?: string;
+                        serialNo?: string;
+                        remarks?: string;
                     };
                 };
             };
@@ -1830,6 +1922,18 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            /** @enum {string} */
+                            tenure: "15_days" | "1_month";
+                            machine: string | null;
+                            serialNo: string | null;
+                            remarks: string | null;
+                            bankOnFile: boolean;
+                            nextPaymentDue: string;
+                            /** @enum {string} */
+                            paymentStatus: "unpaid" | "paid" | "due";
+                            returnedOn: string | null;
+                            machineCondition: string | null;
+                            documents: string[];
                         };
                     };
                 };
@@ -1883,6 +1987,7 @@ export interface paths {
                     pageSize?: number;
                     q?: string;
                     branch?: "udupi" | "mangalore" | "shimoga";
+                    serviceDue?: "true";
                 };
                 header?: never;
                 path?: never;
@@ -1914,6 +2019,17 @@ export interface paths {
                                 /** Format: uuid */
                                 doctorId: string | null;
                                 doctorName: string | null;
+                                machine: string | null;
+                                serialNo: string | null;
+                                remarks: string | null;
+                                lastServiceOn: string | null;
+                                nextServiceOn: string | null;
+                                /** @enum {string} */
+                                serviceStatus: "ok" | "due_soon" | "overdue";
+                                amountPaid: number;
+                                /** @enum {string} */
+                                paymentStatus: "unpaid" | "partial" | "paid";
+                                documents: string[];
                             }[];
                             total: number;
                         };
@@ -1970,6 +2086,17 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            machine: string | null;
+                            serialNo: string | null;
+                            remarks: string | null;
+                            lastServiceOn: string | null;
+                            nextServiceOn: string | null;
+                            /** @enum {string} */
+                            serviceStatus: "ok" | "due_soon" | "overdue";
+                            amountPaid: number;
+                            /** @enum {string} */
+                            paymentStatus: "unpaid" | "partial" | "paid";
+                            documents: string[];
                         };
                     };
                 };
@@ -2010,6 +2137,9 @@ export interface paths {
                     "application/json": {
                         machinePrice?: number;
                         consumables?: string;
+                        machine?: string;
+                        serialNo?: string;
+                        remarks?: string;
                     };
                 };
             };
@@ -2037,6 +2167,17 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            machine: string | null;
+                            serialNo: string | null;
+                            remarks: string | null;
+                            lastServiceOn: string | null;
+                            nextServiceOn: string | null;
+                            /** @enum {string} */
+                            serviceStatus: "ok" | "due_soon" | "overdue";
+                            amountPaid: number;
+                            /** @enum {string} */
+                            paymentStatus: "unpaid" | "partial" | "paid";
+                            documents: string[];
                         };
                     };
                 };
@@ -2060,6 +2201,93 @@ export interface paths {
         };
         trace?: never;
     };
+    "/api/sales/{id}/service-done": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        doneOn?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            /** Format: uuid */
+                            leadId: string | null;
+                            /** Format: uuid */
+                            patientId: string;
+                            patientName: string;
+                            patientPhone: string;
+                            /** @enum {string} */
+                            branch: "udupi" | "mangalore" | "shimoga";
+                            soldOn: string;
+                            machinePrice: number;
+                            consumables: string | null;
+                            /** Format: uuid */
+                            doctorId: string | null;
+                            doctorName: string | null;
+                            machine: string | null;
+                            serialNo: string | null;
+                            remarks: string | null;
+                            lastServiceOn: string | null;
+                            nextServiceOn: string | null;
+                            /** @enum {string} */
+                            serviceStatus: "ok" | "due_soon" | "overdue";
+                            amountPaid: number;
+                            /** @enum {string} */
+                            paymentStatus: "unpaid" | "partial" | "paid";
+                            documents: string[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/sleep-studies": {
         parameters: {
             query?: never;
@@ -2074,6 +2302,7 @@ export interface paths {
                     pageSize?: number;
                     q?: string;
                     branch?: "udupi" | "mangalore" | "shimoga";
+                    status?: "scheduled" | "done";
                 };
                 header?: never;
                 path?: never;
@@ -2105,6 +2334,11 @@ export interface paths {
                                 /** Format: uuid */
                                 doctorId: string | null;
                                 doctorName: string | null;
+                                equipment: string | null;
+                                remarks: string | null;
+                                /** @enum {string} */
+                                status: "scheduled" | "done";
+                                documents: string[];
                             }[];
                             total: number;
                         };
@@ -2161,6 +2395,11 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            equipment: string | null;
+                            remarks: string | null;
+                            /** @enum {string} */
+                            status: "scheduled" | "done";
+                            documents: string[];
                         };
                     };
                 };
@@ -2203,6 +2442,8 @@ export interface paths {
                         /** Format: date-time */
                         scheduledAt?: string;
                         price?: number;
+                        equipment?: string;
+                        remarks?: string;
                     };
                 };
             };
@@ -2230,6 +2471,11 @@ export interface paths {
                             /** Format: uuid */
                             doctorId: string | null;
                             doctorName: string | null;
+                            equipment: string | null;
+                            remarks: string | null;
+                            /** @enum {string} */
+                            status: "scheduled" | "done";
+                            documents: string[];
                         };
                     };
                 };
@@ -2301,6 +2547,16 @@ export interface paths {
                                 assignedToName: string | null;
                                 templateCode: string | null;
                                 note: string | null;
+                                ruleCode: string | null;
+                                /** @enum {string|null} */
+                                outcome: "follow_up_completed" | "payment_received" | "wants_return" | "extended" | null;
+                                rental: {
+                                    machine: string | null;
+                                    startDate: string;
+                                    endDate: string;
+                                    amount: number;
+                                    tenure: string;
+                                } | null;
                             }[];
                         };
                     };
@@ -2337,6 +2593,8 @@ export interface paths {
                 content: {
                     "application/json": {
                         note?: string;
+                        /** @enum {string} */
+                        outcome?: "follow_up_completed" | "payment_received" | "wants_return" | "extended";
                     };
                 };
             };
@@ -2368,6 +2626,16 @@ export interface paths {
                             assignedToName: string | null;
                             templateCode: string | null;
                             note: string | null;
+                            ruleCode: string | null;
+                            /** @enum {string|null} */
+                            outcome: "follow_up_completed" | "payment_received" | "wants_return" | "extended" | null;
+                            rental: {
+                                machine: string | null;
+                                startDate: string;
+                                endDate: string;
+                                amount: number;
+                                tenure: string;
+                            } | null;
                         };
                     };
                 };
@@ -2464,6 +2732,16 @@ export interface paths {
                             assignedToName: string | null;
                             templateCode: string | null;
                             note: string | null;
+                            ruleCode: string | null;
+                            /** @enum {string|null} */
+                            outcome: "follow_up_completed" | "payment_received" | "wants_return" | "extended" | null;
+                            rental: {
+                                machine: string | null;
+                                startDate: string;
+                                endDate: string;
+                                amount: number;
+                                tenure: string;
+                            } | null;
                         };
                     };
                 };
@@ -2560,6 +2838,16 @@ export interface paths {
                             assignedToName: string | null;
                             templateCode: string | null;
                             note: string | null;
+                            ruleCode: string | null;
+                            /** @enum {string|null} */
+                            outcome: "follow_up_completed" | "payment_received" | "wants_return" | "extended" | null;
+                            rental: {
+                                machine: string | null;
+                                startDate: string;
+                                endDate: string;
+                                amount: number;
+                                tenure: string;
+                            } | null;
                         };
                     };
                 };
@@ -4092,6 +4380,572 @@ export interface paths {
                 };
             };
         };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rentals/{id}/bank-details": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        accountName: string;
+                        accountNumber: string;
+                        ifsc: string;
+                        bankName: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": null;
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/rentals/{id}/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @default 2026-12-13 */
+                        returnedOn?: string;
+                        /** @enum {string} */
+                        machineCondition: "good" | "damaged" | "needs_servicing";
+                        refundAmount?: number;
+                        /**
+                         * @default pending
+                         * @enum {string}
+                         */
+                        refundStatus?: "pending" | "processed" | "not_applicable";
+                        neftUtr?: string;
+                        refundedOn?: string;
+                        remarks?: string;
+                        bank?: {
+                            accountName: string;
+                            accountNumber: string;
+                            ifsc: string;
+                            bankName: string;
+                        };
+                    };
+                };
+            };
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            rentalId: string;
+                            /** Format: uuid */
+                            refundId: string | null;
+                            refundAmount: number;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/returns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: {
+                    page?: number;
+                    pageSize?: number;
+                    from?: string;
+                    to?: string;
+                    q?: string;
+                    refundStatus?: "pending" | "processed" | "not_applicable";
+                    condition?: "good" | "damaged" | "needs_servicing";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                rentalId: string;
+                                patientName: string;
+                                patientPhone: string;
+                                /** @enum {string} */
+                                branch: "udupi" | "mangalore" | "shimoga";
+                                machine: string | null;
+                                serialNo: string | null;
+                                startDate: string;
+                                returnedOn: string;
+                                tenure: string;
+                                deposit: number;
+                                refundAmount: number;
+                                machineCondition: string;
+                                /** @enum {string} */
+                                refundStatus: "pending" | "processed" | "not_applicable";
+                                remarks: string | null;
+                            }[];
+                            total: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/returns/report.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    date: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query: {
+                    subjectType: "rental" | "sleep_study" | "sale";
+                    subjectId: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            items: {
+                                /** Format: uuid */
+                                id: string;
+                                kind: string;
+                                filename: string;
+                                mime: string;
+                                size: number;
+                                uploadedByName: string | null;
+                                uploadedAt: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query: {
+                    subjectType: "rental" | "sleep_study" | "sale";
+                    subjectId: string;
+                    kind: string;
+                    filename: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            /** Format: uuid */
+                            id: string;
+                            kind: string;
+                            filename: string;
+                            mime: string;
+                            size: number;
+                            uploadedByName: string | null;
+                            uploadedAt: string;
+                        };
+                    };
+                };
+                /** @description Default Response */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+                /** @description Default Response */
+                413: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            error: string;
+                            message?: string;
+                            issues?: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/documents/{id}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dashboard/operations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Default Response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            activeRentals: number;
+                            rentalsEndingSoon: number;
+                            rentalPaymentsDue: number;
+                            activeSleepStudies: number;
+                            completedSales: number;
+                            servicesDueSoon: number;
+                            pendingRefunds: number;
+                            pendingFollowUps: number;
+                            openLeads: number;
+                        };
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
